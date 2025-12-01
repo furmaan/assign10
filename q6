@@ -1,0 +1,28 @@
+#include <iostream>
+#include <unordered_set>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    Node(int v) : data(v), left(NULL), right(NULL) {}
+};
+
+bool findDup(Node* root, unordered_set<int> &s) {
+    if (!root) return false;
+    if (s.count(root->data)) return true;
+    s.insert(root->data);
+    return findDup(root->left, s) || findDup(root->right, s);
+}
+
+int main() {
+    Node* root = new Node(4);
+    root->left = new Node(2);
+    root->right = new Node(5);
+    root->left->left = new Node(2);
+
+    unordered_set<int> s;
+    cout << (findDup(root, s) ? "Duplicates Found" : "No Duplicates");
+    return 0;
+}
